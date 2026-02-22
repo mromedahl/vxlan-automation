@@ -1,0 +1,14 @@
+---
+- name: Configure SONiC Switch Hostname
+  hosts: sonic
+  gather_facts: false
+  connection: network_cli
+  become: true
+  become_method: enable
+
+  tasks:
+    - name: Set system hostname
+      dellanmc.sonic.sonic_system:
+        config:
+          hostname: "leaf-01-spine-A"
+        state: merged
